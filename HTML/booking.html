@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<main>
+    <h1>Book a Table</h1>
+    <h2> feel free </h2>
+    
+
+       <form method = "POST">
+            <div>
+                <label for="booking_date"> Date</label>
+                <input type="date" id="booking_date" name="booking_date">
+            </div>
+
+            <div>
+            <label for="booking_people">Number of people</label>
+            <input type="range" id="booking_people" name="booking_people" min="10" max="100" value="4" oninput="this.nextElementSibling.value = this.value">
+            <output>4</output>
+            </div>
+
+            <div>
+                <label for="booking_location">Location</label>
+                <input id="booking_location" name="booking_location" list="location">
+                <datalist id="location">
+                    <option value="Downtown"></option>
+                    <option value="uptown"></option>
+            </div>
+            <video> width="320" height="240" controls>
+                <source src="video edited-watanam.mp4" type="video/mp4">
+                <source src="dance.ogg" type="video/ogg">
+            </video>
+            <audio>
+
+            <source src = "music.ogg" type="audio/ogg">
+            <source src="music.mp3" type="audio/mpeg">
+
+            </audio>
+
+
+        </form>
+
+</main>
+    
+</body>
+</html>

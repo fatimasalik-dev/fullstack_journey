@@ -1,0 +1,28 @@
+
+#box-1{
+
+width : 200px;
+height : 240px;
+background-color: rgb(236, 243, 38);
+padding: 20px;
+border: solid 5px rgba(24, 184, 40, 0.757);
+margin: 40px ;
+display: inline-block;
+border-radius: 50px;
+
+}
+
+#box-2{
+
+width : 100px;
+height : 150px;
+padding: 50px;
+border: solid 7px rgb(11, 246, 250);
+margin: 20px;
+display: inline-block;
+border-radius: 50px;
+}
+p span{
+color: aqua;
+}
+

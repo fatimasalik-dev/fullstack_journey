@@ -1,0 +1,20 @@
+import customtkinter
+
+# Set up the overall appearance and theme
+customtkinter.set_appearance_mode("System")  # Options: "System", "Dark", "Light"
+customtkinter.set_default_color_theme("blue")  # Options: "blue", "green", "dark-blue"
+
+# Create the main window
+app = customtkinter.CTk()
+app.geometry("400x240")
+app.title("CustomTkinter App")
+
+# Add a test button
+def button_event():
+    print("Button was clicked!")
+
+button = customtkinter.CTkButton(master=app, text="Click Me", command=button_event)
+button.place(relx=0.5, rely=0.5, anchor=customtkinter.CENTER)
+
+# Start the application
+app.mainloop()

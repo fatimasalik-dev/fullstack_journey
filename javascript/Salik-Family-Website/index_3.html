@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Salik Family Archive — a growing record of family, education, relationships, and shared memories.">
+  <title>The Salik Family Archive</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --surface: #fffefa;
+      --surface-2: #eeeee5;
+      --ink: #202d28;
+      --muted: #68736c;
+      --green: #244c3d;
+      --green-2: #356b55;
+      --gold: #b18a4a;
+      --line: #deded2;
+      --shadow: 0 16px 40px rgba(29, 49, 39, .08);
+      --radius: 20px;
+    }
+    body.dark {
+      --bg: #151d19;
+      --surface: #202b25;
+      --surface-2: #29372f;
+      --ink: #edf1e9;
+      --muted: #b0bdb3;
+      --green: #b7d5c2;
+      --green-2: #d2e7d8;
+      --gold: #d4b477;
+      --line: #3b4a41;
+      --shadow: 0 16px 40px rgba(0,0,0,.2);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; transition: background .25s, color .25s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; letter-spacing: .02em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      background: var(--green); color: var(--bg); font-family: Georgia, serif;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn, .menu-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      border-radius: 12px; padding: 9px 12px;
+    }
+    .menu-btn { display: none; }
+    .hero { padding: 82px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 800; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.12; font-weight: 500; }
+    h1 { font-size: clamp(3rem, 6vw, 5.4rem); margin: 16px 0 20px; letter-spacing: -.045em; }
+    h1 span { color: var(--green-2); font-style: italic; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { border: 1px solid var(--green); border-radius: 999px; padding: 12px 20px; font-weight: 700; }
+    .btn.primary { background: var(--green); color: var(--bg); }
+    .btn.secondary { color: var(--green); background: transparent; }
+    .hero-art {
+      min-height: 360px; border-radius: 34px; padding: 28px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #244c3d, #55755f); color: #fff;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; }
+    .hero-art:before { width: 330px; height: 330px; right: -80px; top: -110px; }
+    .hero-art:after { width: 240px; height: 240px; right: -34px; top: -64px; }
+    .hero-art .ornament { font-family: Georgia, serif; font-size: 6rem; opacity: .18; line-height: .8; position: relative; }
+    .hero-art blockquote { margin: 0; max-width: 340px; font-family: Georgia, serif; font-size: 1.8rem; line-height: 1.25; position: relative; }
+    .hero-art small { color: rgba(255,255,255,.72); letter-spacing: .12em; text-transform: uppercase; position: relative; }
+    section { padding: 54px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 8px 0 0; }
+    .section-head p { max-width: 470px; color: var(--muted); margin: 0; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 42px; }
+    .stat { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .stat strong { display: block; font: 2rem Georgia, serif; color: var(--green); }
+    .stat span { color: var(--muted); font-size: .85rem; }
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 26px; }
+    .search { flex: 1 1 260px; min-width: 220px; padding: 13px 16px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); outline: none; }
+    .search:focus { border-color: var(--gold); }
+    .filter-btn { padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+    .filter-btn.active { background: var(--green); color: var(--bg); border-color: var(--green); }
+    .people-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .person-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 21px; box-shadow: 0 6px 20px rgba(0,0,0,.025); transition: transform .2s, box-shadow .2s;
+    }
+    .person-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .person-top { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+      background: var(--surface-2); color: var(--green); font: 1.25rem Georgia, serif; flex: 0 0 auto;
+    }
+    .person-card h3 { margin: 0 0 3px; font-size: 1.25rem; }
+    .person-role { color: var(--muted); font-size: .82rem; }
+    .person-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .tag { display: inline-block; margin-top: 13px; padding: 5px 9px; border-radius: 999px; background: var(--surface-2); color: var(--green); font-size: .73rem; font-weight: 700; }
+    .branch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .branch {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.025);
+    }
+    .branch h3 { font-size: 1.55rem; margin: 0 0 5px; }
+    .branch-intro { color: var(--muted); font-size: .9rem; margin: 0 0 18px; }
+    .branch-parent { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .person-chip { background: var(--surface-2); color: var(--green); padding: 7px 11px; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+    .family-line { border-left: 2px solid var(--line); margin: 0 0 0 10px; padding: 2px 0 2px 18px; display: grid; gap: 13px; }
+    .family-unit { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
+    .family-unit strong { display: block; font-size: .94rem; }
+    .family-unit span { color: var(--muted); font-size: .83rem; }
+    .family-unit .children { margin-top: 8px; color: var(--muted); font-size: .84rem; }
+    .note { padding: 17px 19px; background: var(--surface-2); border-radius: 14px; color: var(--muted); font-size: .88rem; margin-top: 18px; }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .value { padding: 23px; border-top: 2px solid var(--gold); background: var(--surface); border-radius: 0 0 16px 16px; }
+    .value h3 { margin: 0 0 8px; font-size: 1.3rem; }
+    .value p { color: var(--muted); margin: 0; font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .empty { grid-column: 1/-1; padding: 32px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 270px; }
+      .people-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; padding: 18px 22px; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .hero { padding: 54px 0 36px; }
+      section { padding: 38px 0; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .people-grid, .branch-grid, .values { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 12px; }
+      .brand { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">S</span><span>The Salik Family Archive</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#story">Our Story</a><a href="#people">Family Directory</a><a href="#tree">Family Branches</a><a href="#values">Our Values</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">A record of people, roots &amp; generations</div>
+          <h1>One family.<br><span>Many journeys.</span></h1>
+          <p class="hero-copy">A living archive of the Salik family — preserving our relationships, learning, achievements, and the stories that connect one generation to the next.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#tree">Explore family branches</a>
+            <a class="btn secondary" href="#people">Meet the family</a>
+          </div>
+          <div class="stats" aria-label="Family archive overview">
+            <div class="stat"><strong id="statPeople">—</strong><span>People recorded</span></div>
+            <div class="stat"><strong id="statBranches">—</strong><span>Family branches</span></div>
+            <div class="stat"><strong id="statGenerations">—</strong><span>Generations represented</span></div>
+            <div class="stat"><strong id="statLearners">—</strong><span>Education journeys</span></div>
+          </div>
+        </div>
+        <aside class="hero-art">
+          <div class="ornament">❧</div>
+          <blockquote>“Our roots give us belonging. Our journeys give our story its meaning.”</blockquote>
+          <small>The Salik Family Archive · Est. as a living record</small>
+        </aside>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">The story continues</div><h2>Connected by family,<br>inspired by possibility.</h2></div>
+          <p>This archive brings together the two family branches of the brothers Jawad Salik and Kazim Salik, while making space for spouses, children, future generations, and stories yet to be added.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="people">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">A growing directory</div><h2>Meet our family</h2></div>
+          <p>Search names, education, interests, and family roles. The directory is generated from one JavaScript data collection, so adding a person does not require rebuilding the cards by hand.</p>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="searchInput" type="search" placeholder="Search by name, education, or interest…" aria-label="Search family members">
+          <button class="filter-btn active" data-filter="all">Everyone</button>
+          <button class="filter-btn" data-filter="jawad">Jawad's branch</button>
+          <button class="filter-btn" data-filter="kazim">Kazim's branch</button>
+          <button class="filter-btn" data-filter="extended">Spouses &amp; partners</button>
+        </div>
+        <div class="people-grid" id="peopleGrid"></div>
+      </div>
+    </section>
+
+    <section id="tree">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Family connections</div><h2>Our family branches</h2></div>
+          <p>A clear, expandable overview of the family. The cards below show parent couples, their children, and the next generation where details have been provided.</p>
+        </div>
+        <div class="branch-grid" id="branchGrid"></div>
+        <div class="note">Family names are displayed consistently with <strong>Salik</strong> as the inherited family surname, even where a person was originally introduced with a different or shortened surname. Please review spellings before publishing.</div>
+      </div>
+    </section>
+
+    <section id="values">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">What we carry forward</div><h2>More than a family tree</h2></div>
+          <p>A family archive is not only a list of names and degrees. It is a place to preserve the values, experiences, and memories that make those names meaningful.</p>
+        </div>
+        <div class="values">
+          <article class="value"><h3>Learning</h3><p>Honouring every path of education, from early discovery to advanced study and professional life.</p></article>
+          <article class="value"><h3>Belonging</h3><p>Keeping family relationships visible and making every generation part of the shared story.</p></article>
+          <article class="value"><h3>Legacy</h3><p>Creating a record that can grow carefully over time and be passed on to future generations.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> The Salik Family Archive</span>
+      <span>Made to grow with every generation.</span>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      FAMILY DATA
+      - Add or edit people in the people array.
+      - Use branch: "jawad", "kazim", or "extended".
+      - Use relationship labels and notes as plain text.
+      - All displayed names use the inherited Salik family surname where appropriate.
+      - Do not enter private details (birth dates, addresses, phone numbers) unless the archive is protected.
+    */
+    const people = [
+      // Jawad Salik's branch
+      { id:"jawad", name:"Jawad Salik", role:"Father · Family elder", branch:"jawad", education:"Master's in Sharia Law and Islamic Education · Iran", generation:1, category:"family" },
+      { id:"feroza", name:"Feroza Salik", role:"Mother · Family elder", branch:"jawad", education:"Honoured master's degree and several bachelor's degrees", generation:1, category:"family" },
+      { id:"jamal", name:"Jamaluddin Salik", role:"Son", branch:"jawad", education:"Master's in Human Resource Management · Iran", generation:2, category:"family" },
+      { id:"nasima", name:"Nasima Motahar Karimi", role:"Jamaluddin's fiancée", branch:"extended", education:"Currently pursuing a PhD in Iran", generation:2, category:"partner" },
+      { id:"kamal", name:"Kamaluddin Salik", role:"Son", branch:"jawad", education:"Bachelor's in Computer Science", generation:2, category:"family" },
+      { id:"hafiz", name:"Hafiz Salik", role:"Son", branch:"jawad", education:"Master's in Sharia Law and Islamic Studies; Hafiz of all 30 Juz of the Quran", generation:2, category:"family" },
+      { id:"sougra", name:"Sougra Salik", role:"Hafiz's wife", branch:"extended", education:"Bachelor's in Islamic Education and Sharia Law", generation:2, category:"partner" },
+      { id:"mostafa", name:"Mostafa Salik", role:"Son of Hafiz and Sougra", branch:"jawad", education:"Kindergarten · discovering his interests", generation:3, category:"family" },
+      { id:"fatima", name:"Fatima Salik", role:"Daughter", branch:"jawad", education:"Scholarship recipient · Computer Science student at Albukhary International University", generation:2, category:"family" },
+      { id:"masoud", name:"Masoud Salik", role:"Son", branch:"jawad", education:"High school graduate · aspiring AI engineer", generation:2, category:"family" },
+      { id:"mahmoud", name:"Mahmoud Salik", role:"Son", branch:"jawad", education:"High school student · aspiring medical practitioner", generation:2, category:"family" },
+      { id:"ahmad", name:"Ahmad Salik", role:"Son", branch:"jawad", education:"Middle school student · exploring his interests", generation:2, category:"family" },
+      { id:"zahra", name:"Zahra Salik", role:"Daughter", branch:"jawad", education:"Kindergarten · exploring the world", generation:2, category:"family" },
+
+      // Kazim Salik's branch
+      { id:"kazim", name:"Kazim Salik", role:"Father's brother · Family elder", branch:"kazim", education:"Education details not yet added", generation:1, category:"family" },
+      { id:"amina", name:"Amina Salik", role:"Mother · Family elder", branch:"kazim", education:"Education details not yet added", generation:1, category:"family" },
+      { id:"shahrzad", name:"Shahrzad Salik", role:"Daughter", branch:"kazim", education:"Master's in Law and Political Thought", generation:2, category:"family" },
+      { id:"ebrahim", name:"Ebrahim Faraz Salik", role:"Shahrzad's husband", branch:"extended", education:"Master's in Engineering", generation:2, category:"partner" },
+      { id:"kiana", name:"Kiana Salik", role:"Daughter of Shahrzad and Ebrahim", branch:"kazim", education:"Details to be added", generation:3, category:"family" },
+      { id:"shahrzadDaughter2", name:"Name to be added", role:"Daughter of Shahrzad and Ebrahim", branch:"kazim", education:"Name and details to be added", generation:3, category:"family" },
+      { id:"reza", name:"Reza Farzad Salik", role:"Son", branch:"kazim", education:"Master's in Human Resource Management · Scholarship recipient", generation:2, category:"family" },
+      { id:"hanifa", name:"Hanifa Salik", role:"Reza's wife", branch:"extended", education:"Master's degree · field to be confirmed", generation:2, category:"partner" },
+      { id:"rayan", name:"Rayan Salik", role:"Son of Reza and Hanifa", branch:"kazim", education:"Details to be added", generation:3, category:"family" },
+      { id:"nima", name:"Nima Salik", role:"Son of Reza and Hanifa", branch:"kazim", education:"Details to be added", generation:3, category:"family" },
+      { id:"yama", name:"Yama Salik", role:"Son of Reza and Hanifa", branch:"kazim", education:"Details to be added", generation:3, category:"family" },
+      { id:"ali", name:"Ali Farzad Salik", role:"Son", branch:"kazim", education:"Bachelor's in Engineering", generation:2, category:"family" },
+      { id:"mohammad", name:"Mohammad Farzad Salik", role:"Son", branch:"kazim", education:"Nurse", generation:2, category:"family" },
+      { id:"shakila", name:"Shakila Salik", role:"Mohammad's wife", branch:"extended", education:"Education details not yet added", generation:2, category:"partner" },
+      { id:"sarina", name:"Sarina Salik", role:"Daughter of Mohammad and Shakila", branch:"kazim", education:"Details to be added", generation:3, category:"family" },
+      { id:"mehran", name:"Mehran Salik", role:"Son of Mohammad and Shakila", branch:"kazim", education:"Details to be added", generation:3, category:"family" },
+      { id:"dinarzad", name:"Dinarzad Salik", role:"Daughter", branch:"kazim", education:"Bachelor's in Insurance and Bachelor's in Dari Literature · Scholarship recipient in Iran", generation:2, category:"family" },
+      { id:"mobarak", name:"Mobarak Farzad Salik", role:"Son", branch:"kazim", education:"Studying for a Bachelor's in Economics", generation:2, category:"family" },
+      { id:"shokrai", name:"Shokrai Salik", role:"Mobarak's fiancée", branch:"extended", education:"Details to be added", generation:2, category:"partner" },
+      { id:"mahdi", name:"Mahdi Farzad Salik", role:"Son", branch:"kazim", education:"Studying for a Bachelor's in German Language and Literature", generation:2, category:"family" }
+    ];
+
+    const branches = [
+      {
+        title:"Jawad Salik's family",
+        intro:"The family of Jawad Salik and Feroza Salik",
+        parents:["Jawad Salik","Feroza Salik"],
+        units:[
+          ["Jamaluddin Salik","Fiancée: Nasima Motahar Karimi"],
+          ["Kamaluddin Salik",""],
+          ["Hafiz Salik","Wife: Sougra Salik · Son: Mostafa Salik"],
+          ["Fatima Salik",""],
+          ["Masoud Salik",""],
+          ["Mahmoud Salik",""],
+          ["Ahmad Salik",""],
+          ["Zahra Salik",""]
+        ]
+      },
+      {
+        title:"Kazim Salik's family",
+        intro:"The family of Kazim Salik and Amina Salik",
+        parents:["Kazim Salik","Amina Salik"],
+        units:[
+          ["Shahrzad Salik","Husband: Ebrahim Faraz Salik · Daughters: Kiana Salik and one daughter whose name is to be added"],
+          ["Reza Farzad Salik","Wife: Hanifa Salik · Sons: Rayan, Nima, and Yama Salik"],
+          ["Ali Farzad Salik",""],
+          ["Mohammad Farzad Salik","Wife: Shakila Salik · Children: Sarina and Mehran Salik"],
+          ["Dinarzad Salik",""],
+          ["Mobarak Farzad Salik","Fiancée: Shokrai Salik"],
+          ["Mahdi Farzad Salik",""]
+        ]
+      }
+    ];
+
+    const peopleGrid = document.getElementById("peopleGrid");
+    const searchInput = document.getElementById("searchInput");
+    let activeFilter = "all";
+
+    function initials(name) {
+      return name.split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join("").toUpperCase();
+    }
+
+    function renderPeople() {
+      const term = searchInput.value.trim().toLowerCase();
+      const filtered = people.filter(person => {
+        const matchesBranch = activeFilter === "all" || person.branch === activeFilter;
+        const searchable = `${person.name} ${person.role} ${person.education}`.toLowerCase();
+        return matchesBranch && searchable.includes(term);
+      });
+
+      peopleGrid.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No family members match that search. Try another name or keyword.";
+        peopleGrid.append(empty);
+        return;
+      }
+
+      filtered.forEach(person => {
+        const card = document.createElement("article");
+        card.className = "person-card";
+
+        const top = document.createElement("div");
+        top.className = "person-top";
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = initials(person.name);
+        const identity = document.createElement("div");
+        const name = document.createElement("h3");
+        name.textContent = person.name;
+        const role = document.createElement("div");
+        role.className = "person-role";
+        role.textContent = person.role;
+        identity.append(name, role);
+        top.append(avatar, identity);
+
+        const education = document.createElement("p");
+        education.textContent = person.education;
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = person.branch === "jawad" ? "Jawad's branch" : person.branch === "kazim" ? "Kazim's branch" : "Spouse / partner";
+
+        card.append(top, education, tag);
+        peopleGrid.append(card);
+      });
+    }
+
+    function renderBranches() {
+      const grid = document.getElementById("branchGrid");
+      branches.forEach(branch => {
+        const card = document.createElement("article");
+        card.className = "branch";
+        const heading = document.createElement("h3");
+        heading.textContent = branch.title;
+        const intro = document.createElement("p");
+        intro.className = "branch-intro";
+        intro.textContent = branch.intro;
+        const parents = document.createElement("div");
+        parents.className = "branch-parent";
+        branch.parents.forEach(parent => {
+          const chip = document.createElement("span");
+          chip.className = "person-chip";
+          chip.textContent = parent;
+          parents.append(chip);
+        });
+        const line = document.createElement("div");
+        line.className = "family-line";
+        branch.units.forEach(([child, details]) => {
+          const unit = document.createElement("div");
+          unit.className = "family-unit";
+          const strong = document.createElement("strong");
+          strong.textContent = child;
+          unit.append(strong);
+          if (details) {
+            const span = document.createElement("span");
+            span.textContent = details;
+            unit.append(span);
+          }
+          line.append(unit);
+        });
+        card.append(heading, intro, parents, line);
+        grid.append(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderPeople();
+      });
+    });
+
+    searchInput.addEventListener("input", renderPeople);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("salikArchiveTheme", document.body.classList.contains("dark") ? "dark" : "light");
+    });
+    if (localStorage.getItem("salikArchiveTheme") === "dark") document.body.classList.add("dark");
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
+    });
+
+    document.getElementById("statPeople").textContent = people.length;
+    document.getElementById("statBranches").textContent = branches.length;
+    document.getElementById("statGenerations").textContent = Math.max(...people.map(person => person.generation));
+    document.getElementById("statLearners").textContent = people.filter(person => person.education && !/details to be added|not yet added|name and details to be added|field to be confirmed/i.test(person.education)).length;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderPeople();
+    renderBranches();
+  </script>
+</body>
+</html>

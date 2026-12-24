@@ -1,0 +1,21 @@
+
+.columns{
+    display: flex;
+    height: 400px;
+    max-width: 300px;
+    align-items: stretch;
+    border: 1px solid rgb(94, 23, 23)
+}
+
+.container{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+}
+.bar{
+    border-right: 1px solid rgb(85, 92, 32)
+}
+.female { background: rgb(224, 226, 205)}
+.male {background: rgb(7, 53, 14)}

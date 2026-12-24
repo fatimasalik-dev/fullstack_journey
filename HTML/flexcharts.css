@@ -1,0 +1,32 @@
+
+.row{
+    display: flex;
+    align-items: stretch;
+
+}
+.row.lable {
+    flex: 0 0 auto;
+    font-family: Verdana, Geneva, Tahoma;
+}
+
+.row.container{
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+}
+.row.dish{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pasta{
+    background-color: #0dc03d;
+}
+.pizza{
+    background-color: rgb(204, 51, 9);
+}
+.burrito{
+    background-color: blanchedalmond;
+
+}

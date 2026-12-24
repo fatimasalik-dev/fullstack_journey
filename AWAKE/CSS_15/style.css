@@ -1,0 +1,106 @@
+*{
+    margin: 0 ;
+    padding: 0;
+}
+
+header {
+    display:flex;
+    background-color: rgb(183, 183, 17);
+   align-items: center;
+   justify-content: space-between;
+    height: 60px;
+flex-direction: row;
+    justify-content: center;
+border-color: rgb(3, 9, 14);
+}
+
+.logo {
+    margin-right: 30% ;
+    margin: 10px;
+    margin-right: 120PX;
+    position: relative;
+}
+header ul{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin-right: 20px;
+    
+}
+
+header ul li a {
+    text-decoration: none;
+    color: rgb(27, 6, 110);
+    font-size: medium;
+    font-weight: bold;
+    
+    
+}
+.sidebar{
+    height: 100%;
+width: 220px;
+position: fixed;
+display: flex;
+top: 0;
+/* left: 0; */
+background-color: rgb(103, 115, 15);
+overflow: hidden;
+padding-top: 20px;
+}
+
+.sidebar a{
+    display: block;
+    column-rule: rgb(249, 246, 246);
+        padding: 12px 20px;
+        text-decoration: none;
+        font-size: 18px;
+        flex-direction: column;
+
+}
+
+.content{
+    margin-left: 250px;
+    padding: 20px;
+    height: 500px;
+    width: auto;
+    justify-content: space-between;
+
+}
+  @media screen and (max-width: 600px) {
+        .sidebar {
+            width: 100%;
+            height: auto;
+            position: relative;
+            margin-top: 0%;
+        }
+    }
+.content{
+    margin-left: 10%;
+    display: flex;
+    height: 400px;
+    flex-direction: row
+}
+.sidebar a{
+    float: left;
+}
+.flex-item1{
+    background-color: rgb(117, 6, 6);
+    height: 100px;
+    width: 200px;
+}
+.flex-item2{
+    background-color: rgb(10, 201, 61);
+    height: 100px;
+    width: 200px;
+}.flex-item3{
+    background-color: rgb(40, 154, 200);
+    height: 100px;
+    width: 200px;
+}.flex-item4{
+    background-color: rgb(219, 166, 21);
+    height: 100px;
+    width: 200px;
+}
+div{
+    margin: 40px;
+}

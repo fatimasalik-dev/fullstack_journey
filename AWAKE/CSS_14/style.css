@@ -1,0 +1,82 @@
+main{
+background-image: linear-gradient(to top, rgb(253, 253, 194), rgb(235, 243, 235) );
+height: 1000px;
+width: 100%;
+margin: 5px;
+padding: 5px;
+}
+p:first-letter{
+    color: rgb(235, 46, 21);
+    font-weight: bolder;
+    
+}
+h1{
+    text-align: center;
+    margin: 20px;
+}
+p{
+    display: inline-block;
+    height: 30px;
+    width: 270px;
+    margin: 50px;
+    font-size: large;
+    
+}
+p:hover::first-letter{
+color: chartreuse;
+size: 30em;
+font-weight: bold;
+transition: 2s;
+}
+header {
+float: left;
+width: 100%;
+background-color: rgb(2, 85, 27);
+}
+
+header ul {
+    list-style-type: none;
+
+}
+
+
+header ul li{
+    display: inline-block;
+padding: 10px 20px;
+
+
+}
+header nav ul li a{
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+}
+h1::after{
+content: "👌";
+color: green;
+
+}
+h1:hover{
+color: aqua;
+transform: 2s ease;
+}
+p:hover{
+    color: red;
+}
+input::after{
+    content: "this text is added";
+    
+}
+button:hover{
+color: blue;
+background-color: rgb(218, 29, 29);
+
+}
+button{
+    display: block;
+    margin: 50px;
+    
+}
+ li::after{
+color: chartreuse;
+ }

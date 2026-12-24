@@ -1,0 +1,32 @@
+
+.container{
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+
+   /*
+   repeat (): this function reduces the amount of code needed
+   grid-template-rows: 2fr 1fr; -->
+
+   use auto properties and repeat function together
+*/
+/*
+also can use min/ max function
+
+
+*/
+    grid-auto-rows: minmax(150px, auto);
+    grid-gap: 10px;
+    background-color: rgb(202, 96, 96);
+}
+
+body{
+    margin:20px;
+}
+.box{
+    background-color:rgb(0, 0, 0);
+    color:rgb(221, 88, 247);
+    margin: 10px;
+    padding:15px;
+    border-radius: 10 px;
+    font-size: 150%
+}

@@ -1,0 +1,48 @@
+nav{
+    background-color: rgb(24, 59, 1);
+}
+
+nav ul a {
+text-decoration: none;
+margin: 0;
+padding: 0;
+color: beige;
+text-align: left;
+}
+nav ul li{
+    display: inline-block;
+margin: 8px;
+padding: 10px;
+font-size: larger;
+}
+ 
+
+#first{
+
+    background-image: url("https://img.freepik.com/premium-photo/palm-tree-blue-background_915351-26.jpg");
+background-size: cover;
+height: 2000px;
+width: 100%;
+background-attachment: fixed;
+background-position: center;
+background-repeat: no-repeat;
+
+}
+h1{
+margin: 30px;
+text-shadow: 90%;
+}
+img{
+
+    margin: 30px;
+    padding: 30px;
+    border-radius: 60%;
+}
+#second{
+
+    background-color: rgb(3, 75, 3);
+    background-size: 10px;
+    margin: 0px;
+    padding: 15px;
+
+}

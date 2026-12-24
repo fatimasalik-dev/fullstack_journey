@@ -1,0 +1,68 @@
+*{
+    margin: 0;
+    padding: 0;
+
+}
+
+header{
+    width: 100%;
+    height: 8vh;
+    background-color: #0D1321;
+
+}
+ul{
+    display: flex;
+    /* margin: 10px; */
+
+}
+    ul li a{
+
+color: azure;
+text-decoration: none;
+padding: 10px;
+text-align: right;
+margin-top: 20px;
+    }
+
+    h1{
+        margin:50px;
+        transition:all 3s, ease-in
+
+    }
+    h1:hover{
+color: blue;
+
+    }
+    
+    /* transition and transform: */
+     .box{
+height: 220px;
+width: 220px;
+background-color: chartreuse;
+display: block;
+align-items: center;
+margin: 80px;
+/* transition: 2s; */
+animation: fadeIn 2s infinite ease-in-out;
+
+    }
+    /*
+    .box:hover{
+
+background-color: blueviolet;  
+transform: scale(1.02);
+transform: scale(1.1);
+
+} */
+
+/* animations: */
+
+
+@keyframes fadeIn{
+    0%{
+        opacity:1;
+    }
+    to{
+        opacity:0;
+    }
+}

@@ -1,0 +1,58 @@
+
+'Text Overflow-clip, ellipsis'
+' vertical text'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="texteffect.css">
+<h1> Ellipsis Property</h1>
+<h2 style="color: rgb(4, 156, 27);">
+    Vertical Text</h2>
+    
+<p class="text1">This is a long text that will be truncated with an ellipsis when it overflows its container.</p>
+<p class="text2">this is to display clip effect, it may even cut the text to fit the box; ellipsis and clips are both the same i think</p>
+
+<p class="vert">12-15 items</p>
+<p>that they rotate seasonally</p>
+<button class="button">Click Me</button>
+    <style>
+
+        body {
+         font-family: Trebuchet MS;
+        }
+        .text1{
+            width: 300px;
+            border:2px solid brown;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow: ellipsis;
+            color: rgb(46, 8, 201);
+            background-color: rgb(240, 240, 240)white;
+        }
+        .text1:hover{
+            overflow: visible;
+        }
+
+        .text2{
+            border:2px solid brown;
+             white-space:nowrap;
+             overflow:hidden;
+            text-overflow: clip;
+            width: 300px;
+        }
+        .text2:hover{
+            overflow: visible;
+        }
+        .vert{
+            writing-mode: vertical-rl;
+        
+        }
+    </style>
+
+</head>
+<body>
+</body>
+</html>

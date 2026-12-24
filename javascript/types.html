@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1> hello</h1>
+<h3>javascript data types</h3>
+
+
+<p id = "demo1"></p>
+<p id = "demo2"></p>
+<p id = "demo3"></p>
+<p id = "demo4"></p>
+<p id = "demo5"></p>
+<p id = "demo6"></p>
+<p id = "demo7"></p>
+<p id = "demo8"></p>
+<p id = "demo9"></p>
+<p id = "demo10"></p>
+<p id = "demo11"></p>
+
+    <script>
+
+    //string
+let name = "fatijan";
+let lastName = "Salik";
+
+//number
+let hight = 153;
+let weight = 53.5;
+
+//bigInt
+let x = 123456789705445566;
+let y = BigInt("23456789705445566");
+
+// boolean
+let n = true;
+let m = false;
+
+//object
+const person = {firstName: "ShahraZad", lastName: "Salik"};
+
+//array object
+const pens = ["red", "black", "blue"];
+
+//date object
+const date = new Date("2004-04-02");
+
+//undefined
+let a;
+let b;
+
+let c = null;
+let d = null;
+
+const e = Symbol();
+const h = Symbol();
+
+document.getElementById("demo1").innerHTML = name;
+document.getElementById("demo2").innerHTML = hight;
+document.getElementById("demo4").innerHTML = y;
+document.getElementById("demo5").innerHTML = m;
+document.getElementById("demo6").innerHTML = person.firstName;
+document.getElementById("demo7").innerHTML = pens[1];
+document.getElementById("demo7").innerHTML = typeof date;
+document.getElementById("demo8").innerHTML = a;
+document.getElementById("demo9").innerHTML = d;
+document.getElementById("demo10").innerHTML = typeof e;
+
+document.getElementById("demo2").innerHTML = typeof "Fatima";
+
+</script>
+
+
+</body>
+</html>

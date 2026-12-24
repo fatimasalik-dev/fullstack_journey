@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Salik Family — A legacy of knowledge, faith, ambition and generations.">
+<title>The Salik Family | Our Legacy</title>
+
+<style>
+/* =================================
+   1. DESIGN SYSTEM
+================================= */
+
+:root {
+    --bg: #f8f6f0;
+    --surface: #ffffff;
+    --surface-soft: #f0ede3;
+    --text: #26352e;
+    --muted: #758078;
+    --accent: #a17a3d;
+    --accent-dark: #76572b;
+    --green: #244c3c;
+    --border: #e6e0d3;
+    --shadow: 0 15px 40px rgba(38,53,46,.08);
+}
+
+body.dark {
+    --bg: #101b17;
+    --surface: #192923;
+    --surface-soft: #22352d;
+    --text: #f2eee5;
+    --muted: #b0bcb4;
+    --accent: #d8b477;
+    --accent-dark: #e5c995;
+    --green: #b7d1be;
+    --border: #31443a;
+    --shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: .3s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1150px, 91%);
+    margin: auto;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+    font-weight: bold;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+}
+
+/* =================================
+   2. NAVIGATION
+================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 27px;
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+}
+
+.nav-links a {
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-controls button {
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 39px;
+    height: 39px;
+    cursor: pointer;
+}
+
+#menuBtn {
+    display: none;
+}
+
+/* =================================
+   3. HERO
+================================= */
+
+.hero {
+    min-height: 90vh;
+    padding: 150px 0 100px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(161,122,61,.12), transparent 45%);
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero-emblem {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 28px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2.6rem;
+    color: var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.1;
+    margin: 20px 0;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 680px;
+    margin: 0 auto 30px;
+    font-family: Arial, sans-serif;
+}
+
+.hero-quote {
+    font-style: italic;
+    color: var(--accent-dark);
+    margin-top: 35px;
+    font-size: 1.1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--green);
+    color: white;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: var(--accent-dark);
+}
+
+/* =================================
+   4. FAMILY VALUES
+================================= */
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.value-card {
+    background: var(--surface);
+    padding: 30px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.value-card .icon {
+    font-size: 2.1rem;
+    margin-bottom: 15px;
+}
+
+.value-card h3 {
+    margin-bottom: 8px;
+}
+
+.value-card p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+}
+
+/* =================================
+   5. PARENTS
+================================= */
+
+.parents-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.parent-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 38px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.profile-symbol {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    background: var(--surface-soft);
+    color: var(--accent);
+    font-size: 2rem;
+    border: 1px solid var(--border);
+}
+
+.parent-card h3 {
+    font-size: 1.5rem;
+}
+
+.parent-card .qualification {
+    color: var(--accent);
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.parent-card p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+}
+
+/* =================================
+   6. FAMILY TREE
+================================= */
+
+.tree-wrapper {
+    overflow-x: auto;
+    padding: 20px 5px 35px;
+    text-align: center;
+}
+
+.tree {
+    min-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree-parents {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.tree-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 20px;
+    min-width: 180px;
+    box-shadow: var(--shadow);
+}
+
+.tree-node strong {
+    display: block;
+    color: var(--text);
+}
+
+.tree-node small {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+}
+
+.tree-line {
+    width: 2px;
+    height: 35px;
+    background: var(--accent);
+}
+
+.tree-children {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(120px, 1fr));
+    gap: 12px;
+    position: relative;
+    padding-top: 25px;
+}
+
+.tree-children::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 5.5%;
+    right: 5.5%;
+    height: 2px;
+    background: var(--accent);
+}
+
+.child-node {
+    position: relative;
+}
+
+.child-node::before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    height: 25px;
+    width: 2px;
+    background: var(--accent);
+}
+
+.tree-node.child {
+    min-width: 0;
+    padding: 12px 5px;
+    height: 100%;
+}
+
+.tree-node.child small {
+    font-size: .72rem;
+}
+
+/* =================================
+   7. SIBLINGS / FAMILY MEMBERS
+================================= */
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 28px;
+    transition: .3s;
+    box-shadow: var(--shadow);
+}
+
+.member-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+}
+
+.member-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.member-icon {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    font-size: 1.6rem;
+}
+
+.member-card h3 {
+    font-size: 1.2rem;
+}
+
+.member-role {
+    color: var(--accent);
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    font-weight: bold;
+}
+
+.member-card p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+}
+
+.member-card .aspiration {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-style: italic;
+}
+
+/* =================================
+   8. EXTENDED FAMILY
+================================= */
+
+.extended-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.extended-card {
+    background: var(--surface);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.extended-card .icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.extended-card p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+}
+
+/* =================================
+   9. FAMILY MESSAGE
+================================= */
+
+.message-box {
+    max-width: 850px;
+    margin: auto;
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 55px 35px;
+    border-radius: 16px;
+}
+
+.message-box h2 {
+    font-size: 2.1rem;
+    margin-bottom: 18px;
+}
+
+.message-box p {
+    opacity: .9;
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+/* =================================
+   10. FOOTER
+================================= */
+
+footer {
+    padding: 35px 0;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+}
+
+/* =================================
+   11. ANIMATION
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media(max-width: 900px) {
+    .family-grid,
+    .extended-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+}
+
+@media(max-width: 650px) {
+    #menuBtn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 25px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .values-grid,
+    .parents-grid,
+    .family-grid,
+    .extended-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav class="container">
+    <a href="#home" class="logo">SALIK<span>.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#parents">Parents</a></li>
+        <li><a href="#tree">Family Tree</a></li>
+        <li><a href="#members">Our Family</a></li>
+        <li><a href="#extended">Extended Family</a></li>
+    </ul>
+
+    <div class="nav-controls">
+        <button id="themeBtn" aria-label="Toggle theme">☀</button>
+        <button id="menuBtn" aria-label="Toggle navigation"
+                aria-expanded="false">☰</button>
+    </div>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-content reveal">
+
+    <div class="hero-emblem">✦</div>
+
+    <div class="eyebrow">One Family · Many Dreams · One Legacy</div>
+
+    <h1>The <span>Salik</span><br>Family</h1>
+
+    <p class="hero-description">
+        A family brought together by faith, strengthened by knowledge,
+        and inspired by the dreams of every generation.
+    </p>
+
+    <a href="#parents" class="btn">Discover Our Family ↓</a>
+
+    <p class="hero-quote">
+        "A legacy is not only what we inherit, but what we build together."
+    </p>
+
+</div>
+</section>
+
+<!-- FAMILY VALUES -->
+<section class="section">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">What Defines Us</div>
+        <h2>Our Family Values</h2>
+        <p>The principles that guide our journey.</p>
+    </div>
+
+    <div class="values-grid">
+
+        <div class="value-card reveal">
+            <div class="icon">📖</div>
+            <h3>Knowledge</h3>
+            <p>Education as a lifelong journey and a foundation for progress.</p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="icon">☪</div>
+            <h3>Faith</h3>
+            <p>Faith, integrity, and values as guiding principles in life.</p>
+        </div>
+
+        <div class="value-card reveal">
+            <div class="icon">🌱</div>
+            <h3>Ambition</h3>
+            <p>Encouraging every generation to dream, explore, and contribute.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PARENTS -->
+<section class="section" id="parents">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">The Roots of Our Family</div>
+        <h2>Our Parents</h2>
+        <p>The foundation of our family's journey.</p>
+    </div>
+
+    <div class="parents-grid">
+
+        <article class="parent-card reveal">
+            <div class="profile-symbol">👨‍🎓</div>
+            <h3>Jawad Salik</h3>
+            <div class="qualification">Master's in Sharia Law & Islamic Education, Years of Experince in industry</div>
+            <p>
+                A scholar whose academic journey reflects a commitment
+                to Islamic knowledge and education.
+            </p>
+        </article>
+
+        <article class="parent-card reveal">
+            <div class="profile-symbol">👩‍🎓</div>
+            <h3>Feroza Salik</h3>
+            <div class="qualification">Honoured Master's & Multiple Bachelor's Degrees</div>
+            <p>
+                An accomplished mother whose educational achievements
+                represent dedication to lifelong learning.
+            </p>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- FAMILY TREE -->
+<section class="section" id="tree">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">Our Connections</div>
+        <h2>The Salik Family Tree</h2>
+        <p>Explore the family structure across generations.</p>
+    </div>
+
+    <div class="tree-wrapper reveal">
+        <div class="tree">
+
+            <div class="tree-parents">
+                <div class="tree-node">
+                    <strong>Jawad Salik</strong>
+                    <small>Father</small>
+                </div>
+                <div class="tree-node">
+                    <strong>Feroza Salik</strong>
+                    <small>Mother</small>
+                </div>
+            </div>
+
+            <div class="tree-line"></div>
+
+            <div class="tree-children">
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Jamaluddin</strong>
+                        <small>Son</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Kamaluddin</strong>
+                        <small>Son</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Hafiz</strong>
+                        <small>Son</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Fatima</strong>
+                        <small>Daughter</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Masoud</strong>
+                        <small>Son</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Mahmoud</strong>
+                        <small>Son</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Ahmad</strong>
+                        <small>Son</small>
+                    </div>
+                </div>
+
+                <div class="child-node">
+                    <div class="tree-node child">
+                        <strong>Zahra</strong>
+                        <small>Daughter</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <p style="margin-top:25px;color:var(--muted);font-size:.85rem">
+                Scroll horizontally to explore the full family tree.
+            </p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- FAMILY MEMBERS -->
+<section class="section" id="members">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">Different Paths, Shared Roots</div>
+        <h2>Meet the Salik Children</h2>
+        <p>Every member has a unique story and a future of their own.</p>
+    </div>
+
+    <div class="family-grid">
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">🎓</div>
+                <div>
+                    <h3>Jamaluddin Salik</h3>
+                    <div class="member-role">ELDEST SON</div>
+                </div>
+            </div>
+            <p>Master's degree in Human Resource Management, earned in Iran through scholarship, Senior Lecturer at Gharjestan University, Director at Gawharshad university.</p>
+            <p class="aspiration">A journey of professional growth and leadership.</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">💻</div>
+                <div>
+                    <h3>Kamaluddin Salik</h3>
+                    <div class="member-role">SON</div>
+                </div>
+            </div>
+            <p>Bachelor's degree in Computer Science.</p>
+            <p class="aspiration">A foundation in technology and computing. Years of industry Experince, Aspiring AI for business Engineer</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">📖</div>
+                <div>
+                    <h3>Hafiz Salik</h3>
+                    <div class="member-role">SON</div>
+                </div>
+            </div>
+            <p>Master's in Sharia Law and Islamic Studies. Hafiz of all 30 Juz of the Holy Quran.</p>
+            <p class="aspiration">A life shaped by faith and scholarship.</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">🌍</div>
+                <div>
+                    <h3>Fatima Salik</h3>
+                    <div class="member-role">DAUGHTER</div>
+                </div>
+            </div>
+            <p>Scholarship recipient and first-year Computer Science student at Albukhary International University, Malaysia.</p>
+            <p class="aspiration">Aspiring to contribute to AI, Data Science, and technology with social impact.</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">🤖</div>
+                <div>
+                    <h3>Masoud Salik</h3>
+                    <div class="member-role">SON</div>
+                </div>
+            </div>
+            <p>High school graduate.</p>
+            <p class="aspiration">Aspiring AI Engineer, ready to explore the world of intelligent technology.</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">🩺</div>
+                <div>
+                    <h3>Mahmoud Salik</h3>
+                    <div class="member-role">SON</div>
+                </div>
+            </div>
+            <p>High school student.</p>
+            <p class="aspiration">Aspiring medical practitioner with a future of discovery ahead.</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">🌟</div>
+                <div>
+                    <h3>Ahmad Salik</h3>
+                    <div class="member-role">SON</div>
+                </div>
+            </div>
+            <p>Middle school student.</p>
+            <p class="aspiration">A young mind with a world of possibilities yet to discover.</p>
+        </article>
+
+        <article class="member-card reveal">
+            <div class="member-top">
+                <div class="member-icon">🌸</div>
+                <div>
+                    <h3>Zahra Salik</h3>
+                    <div class="member-role">DAUGHTER</div>
+                </div>
+            </div>
+            <p>Kindergarten student.</p>
+            <p class="aspiration">Beginning her own little adventure of learning and exploration.</p>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- EXTENDED FAMILY -->
+<section class="section" id="extended">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <div class="eyebrow">Growing Together</div>
+        <h2>Our Extended Family</h2>
+        <p>Celebrating the people who are part of our family story.</p>
+    </div>
+
+    <div class="extended-grid">
+
+        <article class="extended-card reveal">
+            <div class="icon">💍</div>
+            <h3>Nasima Motahar Karimi</h3>
+            <p>
+                Jamaluddin's fiancée. Currently pursuing a PhD
+                in Iran.
+            </p>
+        </article>
+
+        <article class="extended-card reveal">
+            <div class="icon">🌷</div>
+            <h3>Sougra Mohammadi Salik</h3>
+            <p>
+                Hafiz's wife. Holds a Bachelor's degree in
+                Islamic Education and Sharia Law.
+            </p>
+        </article>
+
+        <article class="extended-card reveal">
+            <div class="icon">🧸</div>
+            <h3>Mostafa Salik</h3>
+            <p>
+                Son of Hafiz and Sougra. A kindergarten learner
+                with a world of possibilities ahead.
+            </p>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- FAMILY MESSAGE -->
+<section class="section">
+<div class="container">
+
+    <div class="message-box reveal">
+        <h2>Our Legacy Is Still Being Written</h2>
+
+        <p>
+            Some of us are scholars, some are students, some are
+            professionals, and some are only beginning their journey.
+            We may follow different paths, but our roots remain shared.
+            May every generation grow in knowledge, kindness, faith,
+            and purpose.
+        </p>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>✦ The Salik Family ✦</p>
+        <p>A legacy of knowledge, faith, and ambition.</p>
+        <p style="margin-top:10px">
+            © <span id="year"></span> The Salik Family
+        </p>
+    </div>
+</footer>
+
+<script>
+/* =================================
+   1. MOBILE NAVIGATION
+================================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("open");
+
+    menuBtn.textContent = opened ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", opened);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+
+/* =================================
+   2. DARK / LIGHT MODE
+================================= */
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    const darkMode = document.body.classList.contains("dark");
+
+    themeBtn.textContent = darkMode ? "☾" : "☀";
+    themeBtn.setAttribute(
+        "aria-label",
+        darkMode ? "Switch to light mode" : "Switch to dark mode"
+    );
+});
+
+
+/* =================================
+   3. SCROLL REVEAL ANIMATIONS
+================================= */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+/* =================================
+   4. AUTOMATIC COPYRIGHT YEAR
+================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

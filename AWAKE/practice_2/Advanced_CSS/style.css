@@ -1,0 +1,47 @@
+.flex-container {
+  /* 1. Enable flexbox */
+  display: flex;
+  height: 300px;
+  border-radius: 6px;
+  
+  /* 2. Set direction (row or column) */
+  flex-direction: row;
+  
+  /* 3. Handle wrapping */
+  /* flex-wrap: wrap; */
+  
+  /* 4. Align items (center, space-between, etc.) */
+  justify-content: space-around;
+  
+  gap: 20px; /* Space between items */
+  padding: 10px;
+  background-color: rgb(243, 227, 139);
+}
+
+.flex-item {
+  background-color: #04520ce0;
+  color: rgb(247, 241, 241);
+  padding: 20px;
+  height: 180px;
+  width: 200px;
+  border-radius: 10px;
+  font-size: large;
+  
+  /* 5. Flex shorthand: grow, shrink, basis */
+  /* This makes items take up roughly 30% of the width */
+  flex: 1 1 30%; 
+  text-align: center;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 600px) {
+  .flex-item {
+    flex: 1 1 100%; /* Items become full-width */
+  }
+}
+main{
+    background-color: rgb(251, 239, 172);
+height: 1200px;
+width: 100%;
+
+}

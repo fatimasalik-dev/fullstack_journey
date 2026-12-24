@@ -1,0 +1,49 @@
+
+section {
+
+    background-image: url("jewl.jpg");
+    height: 900px;
+    width: 100%;
+
+
+    background-attachment: scroll;
+    background-size: cover;
+
+}
+#one{
+    background-color: rgb(54, 32, 3);
+}
+
+nav ul a {
+text-decoration: none;
+margin: 0;
+padding: 0;
+color: beige;
+text-align: left;
+}
+nav ul li{
+    display: inline-block;
+margin: 8px;
+padding: 10px;
+font-size: larger;
+}
+ 
+#two{
+
+    margin: 15px;
+    font-size:medium;
+    padding: 12px;
+    color: antiquewhite;
+
+
+}
+h1{
+    margin: 12px;
+color: antiquewhite;}
+
+button{
+
+bottom: 10px;
+margin: 40px;
+
+}

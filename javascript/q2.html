@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>events</title>
+    <!-- <link rel="stylesheet" href="q2.css"> -->
+</head>
+<body>
+    
+<p class ="p">
+    JavaScript is fun!
+</p>
+
+<!--  step 1: create button -->
+
+<button id = btn> click me</button>   
+
+<script>
+    
+// step2: select the DOM
+const btn = document.querySelector('button');
+const para = document.querySelector('p');
+
+// step3: listen to it
+btn.addEventListener("click", IHandledMyFirstEvent);
+
+// step4: do the function or handle it
+function IHandledMyFirstEvent(){
+para.textContent = "I handled my first event!";
+para.style.color = "green";
+btn.disabled = true;
+ }
+
+
+</script>
+</body>
+</html>

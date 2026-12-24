@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>My Video Rating</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+<video width="320" height="240" controls>
+<source src = "video.mp4" type="video/mp4">
+</video>
+
+
+<form>
+
+<div>
+  <lable for="rating">Rating</lable>
+  <input type="range" id="rating" name="rating" min="1" max="5" list="ratings">
+</input>
+
+<datalist id="ratings">
+
+<option value="1" lable = "2"></option>
+<option value="2"></option>
+<option value="3"></option>
+<option value="4"></option>
+<option value="5" lable="5"></option>
+
+</datalist>
+</div>
+
+
+<button type = "submit" >Submit ratings</button>
+
+<figure> 
+   <img src="photo.png" width="320" alt="My Profile Photo"> 
+   <figcaption>A photo of me and my freinds</figcaption> 
+</figure>
+
+<figure> 
+   <img src="ddddd.png" width="320" alt="My Profile Photo"> 
+   <figcaption>green leaves</figcaption> 
+</figure>
+
+</form>
+
+<iframe src="signup.html" sandbox="allow-forms allow-scripts"> 
+</iframe> 
+
+<iframe src="signup.html" srcdoc="<p>My inline html</p>" > 
+</iframe> 
+
+<iframe src="signup.html" loading="lazy" > 
+</iframe>
+
+<iframe src="indexx.html" title="An embedded document about the history of my family" > 
+</iframe> 
+
+<iframe src="placeholder.png" width="320"height="128"sandbox allow="payment 'none'; camera 'none'; microphone 'none'" > 
+</iframe>
+
+<canvas width="640" height="480" id="my_canvas">
+</canvas>
+
+<script src="animations.js"></script>
+
+
+
+</body>
+
+</html>
+
+

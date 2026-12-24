@@ -1,0 +1,44 @@
+h1{
+    text-align: center;
+    
+}
+/*
+#box_1{
+
+height: 230px;
+width: 200px;
+background-color: rgb(10, 204, 247);
+position: fixed;
+z-index: 100;
+}
+*/
+
+#outer_box{
+
+    height: 200px;
+    width: 800x;
+    background-color: rgb(48, 39, 39);
+position: relative;
+
+}
+#inner_box1{
+    width: 200px;
+    height: 180px;
+    background-color: rgb(106, 35, 103);
+    position: fixed;
+overflow:scroll;
+visibility:visible;
+
+top: 10px;
+left: 10px;
+}
+
+#last_div{
+
+    height: 900px;
+    width: 400PX;
+    background-color: beige;
+
+
+}
+

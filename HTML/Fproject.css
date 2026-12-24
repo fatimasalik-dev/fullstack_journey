@@ -1,0 +1,53 @@
+
+body {
+  margin: 5;
+}
+/* Add code for container class below */
+.container {
+    /* Add rules here */
+    display: grid;
+    max-width: 100%;
+    min-height: 50vw;
+    grid-template: "logo" auto "header" auto "main" 1fr "footer" auto / 100%;
+}
+/*
+ Add media rules for container class below */
+ 
+/* stylelint-disable-next-line media-feature-range-notation */
+@media (min-width: 440px) {
+    .container {
+    /* Add rules here */
+
+    grid-template: "header header header" auto "left main right" 1fr "footer footer footer" auto / 150px 1fr 150px;
+
+    }
+}
+
+/* Properties for other selectors */
+.header {
+    grid-area: header;
+    padding: 10px;
+    background-color:hsl(113, 75%, 85%);
+    /* stylelint-disable-next-line color-no-hex */
+    color: #af9f9f;
+    text-align: center;
+}
+  
+.main {
+    grid-area: main;
+    padding: 25px;
+grid-row: 2;
+/* stylelint-disable-next-line color-no-hex */
+border: #b9b9d9 solid 1px;
+column-count: 1;
+}
+   
+        
+.footer {
+    grid-area: footer;
+    padding: 10px;
+    background-color:#064018;
+    color: #fff;
+    text-align: center;
+  }
+  
