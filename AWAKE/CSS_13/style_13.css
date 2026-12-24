@@ -1,0 +1,99 @@
+
+*{
+    margin:0;
+    padding: 0;
+
+}
+header {
+    float: left;
+width: 100%;
+background-color: rgb(2, 85, 27);
+}
+
+header ul {
+    list-style-type: none;
+
+}
+
+
+header ul li{
+    display: inline-block;
+padding: 10px 20px;
+
+
+}
+header ul li a{
+    text-decoration: none;
+    color: rgb(253, 253, 249);
+    font-family: Verdana, Geneva;
+    font-weight: bold;
+}
+main{
+ 
+   background-image: linear-gradient(45deg, rgb(252, 248, 234), rgb(248, 247, 193));
+
+float: left;
+width: 100%;
+height: 900px;
+padding-top: 20px;
+
+}
+p{
+    margin: 30px;
+    height: 30px;
+    line-height: 29px;
+letter-spacing: 0.7px;
+font-family: "Playwrite Norg", cursive ;
+
+
+}
+h1{
+    text-align: center;
+font-family: 'Times New Roman', Times, serif  ;
+font-size:60px;
+font-weight: 150px;
+
+}
+footer{
+    background-color: rgb(3, 32, 3);
+    height: 12%;
+    color: aliceblue;
+    text-align: center;
+
+}
+h1:hover {
+color: rgb(52, 205, 14);
+
+transition: 1s;
+transform: rotateX('90');
+
+}
+
+input:focus{
+    border-color: rgb(24, 230, 245);
+    background-color: brown;
+    box-shadow: 30px;
+    color: aliceblue;
+}
+input{
+    border-color: white;
+}
+p::first-letter{
+    color: brown;
+    font-size: large;
+background-color: aqua;
+}
+p::after {
+    color: rgb(8, 93, 168);
+}
+p::first-line{
+    color: rgb(0, 60, 255);
+}
+p::before{
+    content: "read this -";
+}
+
+p::after{
+    content: "ignore this -";
+    color: ;
+}
